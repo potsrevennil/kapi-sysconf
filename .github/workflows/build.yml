@@ -12,7 +12,7 @@ jobs:
       matrix:
         include:
           - name: darwin (wisdom-root-m4)
-            runs-on: macos-14
+            runs-on: macos-15
             target: darwinConfigurations.wisdom-root-m4.system
             switch: true
             switchContinueOnError: false
@@ -35,7 +35,7 @@ jobs:
             # switch -b backup`.
             switchCmd: HOME_MANAGER_BACKUP_EXT=backup ./result/activate
           - name: home-manager (thing-hanlim, darwin)
-            runs-on: macos-14
+            runs-on: macos-15
             target: homeConfigurations.thing-hanlim.activationPackage
             switch: true
             switchContinueOnError: false
