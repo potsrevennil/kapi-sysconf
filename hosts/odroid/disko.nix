@@ -1,6 +1,8 @@
 {
   disko.devices = {
     disk = {
+      # The eMMC wears out: only /boot, which changes on upgrades. Everything
+      # else, Nix, logs and Docker included, is on the NVMe.
       boot = {
         type = "disk";
         device = "/dev/mmcblk1";
@@ -16,7 +18,7 @@
                 type = "filesystem";
                 format = "vfat";
                 mountpoint = "/boot";
-                mountOptions = [ "umask=0022" ];
+                mountOptions = [ "umask=0022" "noatime" ];
               };
             };
           };

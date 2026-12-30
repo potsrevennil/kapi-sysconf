@@ -2,6 +2,8 @@
 # image from scratch (targets a virtual disk, disko's image-building mode).
 # Not the day-2 config -- see ../default.nix for that (real disks, tailscale,
 # openssh, etc.), deployed once this image has booted and is reachable.
+# It keeps /nix and everything else on the disk it is flashed to: use an SD
+# card, or move to the NVMe soon, because Nix wears out an eMMC.
 { inputs, config, pkgs, lib, ... }:
 {
   imports = [
