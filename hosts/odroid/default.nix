@@ -1,4 +1,4 @@
-{ inputs, lib, pkgs, ... }:
+{ inputs, pkgs, ... }:
 
 {
   imports =
@@ -9,8 +9,11 @@
     ];
 
   networking = {
-    useDHCP = lib.mkForce true;
-    networkmanager.enable = true;
+    networkmanager = {
+      enable = true;
+      # Power saving drops idle SSH connections over Wi-Fi.
+      wifi.powersave = false;
+    };
     hostName = "nixos";
     nat = {
       enable = true;
@@ -41,6 +44,16 @@
     PasswordAuthentication = false;
     KbdInteractiveAuthentication = false;
   };
+
+  zramSwap.enable = true;
+
+  nix.gc = {
+    automatic = true;
+    options = "--delete-older-than 30d";
+  };
+
+  # Reboot if the system hangs.
+  systemd.settings.Manager.RuntimeWatchdogSec = "30s";
 
   services.tailscale = {
     enable = true;
