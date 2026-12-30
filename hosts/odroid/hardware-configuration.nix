@@ -25,8 +25,7 @@
       "net.ipv4.ip_forward" = "1";
       "net.ipv6.conf.all.forwarding" = "1";
     };
-    # The long-term kernel: updates bring fixes only.
-    kernelPackages = pkgs.linuxPackages;
+    kernelPackages = pkgs.linuxPackages_latest;
     kernelParams = [ "console=ttyS2,1500000" "root=/dev/nvme0n1p1" "rootfstype=btrfs" ];
     supportedFilesystems = lib.mkForce [ "btrfs" "vfat" ];
   };
