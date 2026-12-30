@@ -35,7 +35,12 @@
 
   environment.systemPackages = with pkgs; [ mmc-utils nvme-cli smartmontools ];
 
-  services.openssh.settings.PermitRootLogin = "yes";
+  # This repo is public, so the initial root password is too.
+  services.openssh.settings = {
+    PermitRootLogin = "prohibit-password";
+    PasswordAuthentication = false;
+    KbdInteractiveAuthentication = false;
+  };
 
   services.tailscale = {
     enable = true;
