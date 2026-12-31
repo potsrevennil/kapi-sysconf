@@ -14,7 +14,8 @@
       grub.enable = false;
       generic-extlinux-compatible = {
         enable = true;
-        configurationLimit = 10;
+        # Each kernel takes about 90 MB of the 500 MB /boot.
+        configurationLimit = 3;
       };
     };
     initrd = {
@@ -25,14 +26,16 @@
       "net.ipv6.conf.all.forwarding" = "1";
     };
     kernelPackages = pkgs.linuxPackages_latest;
-    kernelParams = [ "debug" "console=ttyS2,1500000" "root=/dev/nvme0n1p1" "rootfstype=btrfs" ];
-    supportedFilesystems = pkgs.lib.mkForce [ "bcachefs" "btrfs" "cifs" "f2fs" "jfs" "ntfs" "reiserfs" "vfat" "xfs" "ext2" ];
+    kernelParams = [ "console=ttyS2,1500000" "root=/dev/nvme0n1p1" "rootfstype=btrfs" ];
+    supportedFilesystems = lib.mkForce [ "btrfs" "vfat" ];
   };
 
   hardware = {
     deviceTree = {
       enable = true;
       name = "rockchip/rk3588s-odroid-m2.dtb";
+      # All boards' files would take another 118 MB per kernel.
+      filter = "rk3588s-odroid-m2.dtb";
     };
   };
 
